@@ -24,10 +24,10 @@ defaults:
     path: ""
     type: "projects"
   values:
-    layout: "project"
+    layout: "page"
 
 nav_exclude:
-  - about.md
-  - pages/about.md
+- about.md
+- pages/about.md
 
 repository: kennethayden/kennethayden.github.io
