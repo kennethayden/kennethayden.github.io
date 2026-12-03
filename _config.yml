@@ -1,0 +1,33 @@
+title: Kenneth Long
+description: Mechanical Engineering Portfolio
+baseurl: ""
+url: "https://kennethayden.github.io"
+
+remote_theme: yousinix/portfolYOU
+
+plugins:
+- jekyll-remote-theme
+- jekyll-include-cache
+
+author:
+  name: Kenneth Long
+  github: kennethayden
+  linkedin: kennethhaydenlong
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+- scope:
+    path: ""
+    type: "projects"
+  values:
+    layout: "project"
+
+nav_exclude:
+  - about.md
+  - pages/about.md
+
+repository: kennethayden/kennethayden.github.io

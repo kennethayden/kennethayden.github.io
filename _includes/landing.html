@@ -1,0 +1,63 @@
+<div class="row justify-content-center align-items-center p-4">
+  <div class="col-lg-8 col-md-10 text-center mt-5">
+    <h1 class="display-4 font-weight-bold mb-2">Engineering Portfolio</h1>
+    <p class="lead text-muted mb-4">{{ site.author.name }}</p>
+    <a href="{{ '/projects/' | relative_url }}" class="btn btn-outline-primary btn-lg">View Projects</a>
+
+    <div class="mt-5 pt-4">
+      <div class="d-flex flex-wrap justify-content-center align-items-center" style="gap: 0.75rem;">
+        <a href="https://www.linkedin.com/in/kennethhaydenlong" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary">
+          <i class="fab fa-linkedin mr-2"></i>kennethhaydenlong
+        </a>
+
+        <div class="position-relative d-inline-block">
+          <button type="button" id="email-copy" onclick="copyEmail()" class="btn btn-outline-secondary" title="Copy email">
+            <i class="fas fa-envelope mr-2"></i>kenneth.hayden.long@gmail.com<i id="copy-icon" class="far fa-copy ml-2 text-muted"></i>
+          </button>
+          <small id="copy-status" class="text-success" style="position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 0.35rem; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; white-space: nowrap;">
+            Copied
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function copyEmail() {
+  const email = "kenneth.hayden.long@gmail.com";
+  const statusEl = document.getElementById("copy-status");
+  const iconEl = document.getElementById("copy-icon");
+
+  const showCopied = () => {
+    statusEl.style.opacity = "1";
+    iconEl.className = "fas fa-check ml-2 text-success";
+    clearTimeout(window._copyTimer);
+    window._copyTimer = setTimeout(() => {
+      statusEl.style.opacity = "0";
+      iconEl.className = "far fa-copy ml-2 text-muted";
+    }, 1500);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(email).then(showCopied).catch(() => fallbackCopy(email, showCopied));
+  } else {
+    fallbackCopy(email, showCopied);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    cb();
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+</script>

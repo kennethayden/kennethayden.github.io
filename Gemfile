@@ -1,0 +1,8 @@
+source "https://rubygems.org"
+
+gem "github-pages", "~> 232", group: :jekyll_plugins
+gem "jekyll-remote-theme"
+gem "webrick"
+gem "rexml"
+gem "base64"
+gem "bigdecimal"
